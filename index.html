@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo MVC</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- ADD FORM -->
+    <div class="add-form">
+      <input type="text" id="todo-input" placeholder="" />
+      <button id="submit-btn">submit</button>
+    </div>
+
+    <!-- TWO LISTS -->
+    <div class="lists-container">
+
+      <!-- PENDING -->
+      <div class="list-panel">
+        <h2>Pending Tasks</h2>
+        <ul id="pending-list"></ul>
+      </div>
+
+      <!-- COMPLETED -->
+      <div class="list-panel">
+        <h2>Completed Tasks</h2>
+        <ul id="completed-list"></ul>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="model.js"></script>
+  <script src="view.js"></script>
+  <script src="controller.js"></script>
+</body>
+</html>

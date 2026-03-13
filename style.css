@@ -1,0 +1,130 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f0ede8;
+  padding: 40px 24px;
+  color: #333;
+}
+
+/* ── Add form — centered at top ── */
+.add-form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.add-form input {
+  width: 240px;
+  padding: 7px 10px;
+  border: 1px solid #bbb;
+  font-size: 13px;
+  outline: none;
+  background: white;
+}
+
+#submit-btn {
+  padding: 7px 16px;
+  background: #5b9bd5;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  border-radius: 2px;
+}
+
+#submit-btn:hover { background: #4a85bc; }
+
+/* ── Two column layout ── */
+.lists-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.list-panel {
+  background: #ddd8cc;
+  border-radius: 6px;
+  padding: 20px;
+  min-height: 420px;
+}
+
+.list-panel h2 {
+  font-size: 15px;
+  font-weight: bold;
+  margin-bottom: 14px;
+  color: #222;
+}
+
+/* ── Todo list ── */
+ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ── Todo row ── */
+.todo-item {
+  display: flex;
+  align-items: center;
+  background: #ebe7df;
+  border-radius: 3px;
+  padding: 9px 10px;
+  gap: 6px;
+  min-height: 42px;
+}
+
+.todo-text {
+  flex: 1;
+  font-size: 13px;
+  text-align: center;
+  word-break: break-word;
+}
+
+.edit-input {
+  flex: 1;
+  font-size: 13px;
+  padding: 3px 6px;
+  border: 1px solid #999;
+  border-radius: 2px;
+  outline: none;
+  text-align: center;
+}
+
+/* ── Buttons ── */
+.btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: white;
+}
+
+.btn:hover  { opacity: 0.85; }
+.btn:active { transform: scale(0.95); }
+
+.btn-edit   { background: #5b9bd5; }
+.btn-delete { background: #d9534f; }
+.btn-right  { background: #5cb85c; }
+.btn-left   { background: #5cb85c; }
+
+.hidden { display: none !important; }
+
+@media (max-width: 640px) {
+  .lists-container { grid-template-columns: 1fr; }
+}

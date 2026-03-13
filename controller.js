@@ -1,26 +1,15 @@
-// ============================================================
-//  CONTROLLER — controller.js
-//
-//  Connects Model and View.
-//  Handles all user actions by:
-//  1. Calling Model to update data
-//  2. Calling View to re-render
-//
-//  Model and View never talk to each other directly.
-// ============================================================
-
 const Controller = ((model, view) => {
 
-  // ── Re-render both lists from current model state ─────────
+  // re-render both lists from current state
   function _refresh() {
     view.render(model.getPending(), model.getCompleted());
   }
 
-  // ── Handlers ──────────────────────────────────────────────
+  // called when user submits a new todo
   async function handleAdd(text) {
     if (!text) return;
     try {
-      await model.addTodo(text);
+      await model.addTodo(text);  // POST to API + update local state
       view.clearInput();
       _refresh();
     } catch (err) {
@@ -28,18 +17,20 @@ const Controller = ((model, view) => {
     }
   }
 
+  // called when user clicks any action button (delete / toggle / edit)
+  // view sends back { action, id, newText } via event delegation
   async function handleListAction({ action, id, newText }) {
     try {
       if (action === "delete") {
-        await model.deleteTodo(id);
+        await model.deleteTodo(id);   // DELETE request
         _refresh();
       }
       if (action === "toggle") {
-        await model.toggleTodo(id);
+        await model.toggleTodo(id);   // PATCH completed status
         _refresh();
       }
       if (action === "edit") {
-        await model.editTodo(id, newText);
+        await model.editTodo(id, newText);  // PATCH todo text
         _refresh();
       }
     } catch (err) {
@@ -47,13 +38,11 @@ const Controller = ((model, view) => {
     }
   }
 
-  // ── Init ──────────────────────────────────────────────────
+  // entry point — fetch data, render, then wire up all events
   async function init() {
     try {
-      await model.fetchAll();
+      await model.fetchAll();  // load from localStorage or API
       _refresh();
-
-      // Wire up events
       view.bindAdd(handleAdd);
       view.bindListActions(handleListAction);
     } catch (err) {

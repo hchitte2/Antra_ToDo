@@ -1,4 +1,4 @@
-# Todo MVC — DummyJSON API
+# Todo
 
 A vanilla JavaScript Todo application built with the **MVC (Model-View-Controller)** pattern. No frameworks, no libraries — just HTML, CSS, and JavaScript.
 
